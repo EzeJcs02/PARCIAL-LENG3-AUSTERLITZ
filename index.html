@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torneo de Videojuegos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Inscripción al Torneo 2026</h1>
+        <p>Completá los pasos para participar</p>
+    </header>
+    <main>
+        <!-- PASO 1: Selección de Juego (Grilla) -->
+        <section id="seccion-juegos">
+            <h2>Paso 1: Elegí tu juego</h2>
+            <div id="grilla-juegos">
+                <div class="tarjeta" onclick="seleccionarJuego(this, 'Minecraft')">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/5/51/Minecraft_cover.png" alt="Minecraft">
+                    <p>Minecraft</p>
+                </div>
+                <div class="tarjeta" onclick="seleccionarJuego(this, 'Fortnite')">
+                    <img src="https://cdn2.unrealengine.com/fortnite-chapter-5-season-3-key-art-1920x1080-1920x1080-af1f5c4c4b41.jpg" alt="Fortnite">
+                    <p>Fortnite</p>
+                </div>
+                <div class="tarjeta" onclick="seleccionarJuego(this, 'Valorant')">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/9/97/Valorant_cover.jpg" alt="Valorant">
+                    <p>Valorant</p>
+                </div>
+                <div class="tarjeta" onclick="seleccionarJuego(this, 'FIFA 25')">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/f/f5/EA_Sports_FC_25_cover.jpg" alt="FIFA 25">
+                    <p>FIFA 25</p>
+                </div>
+                <div class="tarjeta" onclick="seleccionarJuego(this, 'Among Us')">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/9/93/Among_Us_cover_art.jpg" alt="Among Us">
+                    <p>Among Us</p>
+                </div>
+                <div class="tarjeta" onclick="seleccionarJuego(this, 'Rocket League')">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/a/ac/Rocket_League_coverart.jpg" alt="Rocket League">
+                    <p>Rocket League</p>
+                </div>
+            </div>
+            <!-- Acá mostraremos el error si intenta registrarse sin elegir juego -->
+            <span id="error-juego" class="error"></span>
+        </section>
+        <!-- PASO 2: Formulario de Datos -->
+        <section id="seccion-formulario">
+            <h2>Paso 2: Tus Datos</h2>
+            
+            <div class="campo">
+                <label for="nickname">Nickname:</label>
+                <input type="text" id="nickname" placeholder="Ej: Jugador123">
+                <span id="error-nickname" class="error"></span>
+            </div>
+            <div class="campo">
+                <label for="edad">Edad:</label>
+                <input type="text" id="edad" placeholder="Ej: 18">
+                <span id="error-edad" class="error"></span>
+            </div>
+            <div class="campo">
+                <label for="codigo">Código de equipo (4 dígitos):</label>
+                <input type="text" id="codigo" placeholder="Ej: 1234">
+                <span id="error-codigo" class="error"></span>
+            </div>
+            <button onclick="registrar()">Registrar</button>
+        </section>
+        <!-- PASO 3: Preguntas de Preparación (Oculto al inicio) -->
+        <section id="seccion-preparacion" style="display: none;">
+            <h2>¡Registro Exitoso!</h2>
+            <p>Por favor, completá unas preguntas breves para terminar.</p>
+            <button onclick="hacerPreguntas()">Preparación</button>
+            
+            <!-- Acá se muestran las respuestas al final -->
+            <div id="respuestas-preparacion" class="respuestas-caja"></div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
