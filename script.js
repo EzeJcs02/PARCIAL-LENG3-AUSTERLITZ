@@ -1,117 +1,98 @@
-// variable global para el juego
-var juegoElegido = "";
-function seleccionarJuego(tarjeta, nombre) {
-    // saco la clase seleccionado a todas primero
-    var tarjetas = document.getElementsByClassName("tarjeta");
-    
-    for(var i=0; i<tarjetas.length; i++) {
-        tarjetas[i].classList.remove("seleccionado");
-    }
-    
-    // se la pongo a la que clickie
-    tarjeta.classList.add("seleccionado");
-    juegoElegido = nombre; // guardo el juego
-    
-    // borro el error por las dudas si antes salto
-    document.getElementById("error-juego").innerHTML = "";
-}
-function validarNickname() {
-    var nick = document.getElementById("nickname").value;
-    var error = document.getElementById("error-nickname");
-    var exp = /^[a-zA-Z0-9]+$/; // solo letras y num
-    
-    if(nick.length < 3) {
-        error.innerHTML = "Minimo 3 caracteres";
-        return false;
-    }
-    
-    if(exp.test(nick) == false) {
-        error.innerHTML = "No se permiten espacios ni simbolos";
-        return false;
-    }
-    
-    error.innerHTML = "";
-    return true;
-}
-function validarEdad() {
-    var edad = document.getElementById("edad").value;
-    var error = document.getElementById("error-edad");
-    
-    if(edad == "" || isNaN(edad)) {
-        error.innerHTML = "Pone un numero";
-        return false;
-    }
-    
-    var num = parseInt(edad);
-    if(num <= 16) {
-        error.innerHTML = "Tenes que ser mayor de 16";
-        return false;
-    }
-    
-    error.innerHTML = "";
-    return true;
-}
-function validarCodigo() {
-    var cod = document.getElementById("codigo").value;
-    var error = document.getElementById("error-codigo");
-    
-    if(cod == "" || isNaN(cod)) {
-        error.innerHTML = "El codigo va en numeros";
-        return false;
-    }
-    
-    if(cod.length != 4) {
-        error.innerHTML = "Tienen que ser 4 digitos justo";
-        return false;
-    }
-    
-    error.innerHTML = "";
-    return true;
-}
-function validarJuego() {
-    var error = document.getElementById("error-juego");
-    
-    if(juegoElegido == "") {
-        error.innerHTML = "Elegi un juego de la lista primero";
-        return false;
-    }
-    
-    error.innerHTML = "";
-    return true;
-}
 function registrar() {
-    var n = validarNickname();
-    var e = validarEdad();
-    var c = validarCodigo();
-    var j = validarJuego();
-    
-    // si da todo ok oculto el form y muestro lo otro
-    if(n && e && c && j) {
-        document.getElementById("seccion-formulario").style.display = "none";
-        document.getElementById("seccion-preparacion").style.display = "block";
+    var n = validarNombre();
+    var d = validarDNI();
+    var f = validarFecha();
+ 
+    if (n && d && f) {
+        document.getElementById("mensajeExito").innerHTML = "¡Formulario enviado con éxito!";
+    } else {
+        document.getElementById("mensajeExito").innerHTML = "";
     }
 }
+ 
+function validarNombre() {
+    var nombre = document.getElementById("nombre").value;
+    var errorSpan = document.getElementById("errorNombre");
+ 
+    if (nombre.trim().length < 3) {
+        errorSpan.innerHTML = "El nombre debe tener al menos 3 caracteres.";
+        return false;
+    }
+ 
+    var regexSoloLetras = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
+    if (regexSoloLetras.test(nombre) == false) {
+        errorSpan.innerHTML = "El nombre solo debe contener letras, sin números ni caracteres especiales.";
+        return false;
+    }
+ 
+    errorSpan.innerHTML = "";
+    return true;
+}
+ 
+function validarDNI() {
+    var dni = document.getElementById("dni").value.trim();
+    var errorSpan = document.getElementById("errorDni");
+ 
+    if (dni == "") {
+        errorSpan.innerHTML = "El DNI es obligatorio.";
+        return false;
+    }
+ 
+    if (isNaN(dni)) {
+        errorSpan.innerHTML = "El DNI debe contener solo números.";
+        return false;
+    }
+ 
+    if (dni.length !== 8) {
+        errorSpan.innerHTML = "El DNI debe tener exactamente 8 dígitos.";
+        return false;
+    }
+ 
+    errorSpan.innerHTML = "";
+    return true;
+}
+ 
+function validarFecha() {
+    var fechaStr = document.getElementById("fechaNacimiento").value;
+    var errorSpan = document.getElementById("errorFecha");
+ 
+    if (fechaStr == "") {
+        errorSpan.innerHTML = "Debe ingresar su fecha de nacimiento.";
+        return false;
+    }
+ 
+    var fechaNacimiento = new Date(fechaStr);
+    var fechaActual = new Date();
+ 
+    var edad = fechaActual.getFullYear() - fechaNacimiento.getFullYear();
+ 
+    if (edad < 18) {
+        errorSpan.innerHTML = "Debe ser mayor de 18 años para inscribirse.";
+        return false;
+    }
+ 
+    errorSpan.innerHTML = "";
+    return true;
+}
+ 
 function hacerPreguntas() {
-    var hs = prompt("¿Cuántas horas por semana dedicás a jugar?");
-    if(hs == null || hs == "") {
-        hs = "No respondió esta pregunta";
+    var respuesta1 = prompt("¿Cuál es tu nacionalidad?");
+    if (respuesta1 == null || respuesta1 == "") {
+        respuesta1 = "No respondió";
     }
-    
-    var mod = prompt("¿Preferís jugar solo o en equipo?");
-    if(mod == null || mod == "") {
-        mod = "No respondió esta pregunta";
+ 
+    var respuesta2 = prompt("¿Cuál es tu nivel de conocimiento en programación? (Básico / Intermedio / Avanzado)");
+    if (respuesta2 == null || respuesta2 == "") {
+        respuesta2 = "No respondió";
     }
-    
-    var r = prompt("¿Qué rol ocupás en tu equipo? (Atacante, Defensa, etc)");
-    if(r == null || r == "") {
-        r = "No respondió esta pregunta";
+ 
+    var respuesta3 = prompt("¿Por qué elegiste esta carrera?");
+    if (respuesta3 == null || respuesta3 == "") {
+        respuesta3 = "No respondió";
     }
-    
-    var div = document.getElementById("respuestas-preparacion");
-    
-    // imprimo en el html
-    div.innerHTML = 
-        "<p>Horas jugadas: " + hs + "</p>" +
-        "<p>Modalidad: " + mod + "</p>" +
-        "<p>Rol: " + r + "</p>";
+ 
+    var caja = document.getElementById("contenedorPreguntas");
+    caja.innerHTML = "<p><strong>Pregunta 1:</strong> " + respuesta1 + "</p>" +
+                     "<p><strong>Pregunta 2:</strong> " + respuesta2 + "</p>" +
+                     "<p><strong>Pregunta 3:</strong> " + respuesta3 + "</p>";
 }
